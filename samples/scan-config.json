@@ -1,0 +1,31 @@
+{
+  "recipe": {
+    "display_name": "prod-host-scan",
+    "agent_settings": {
+      "scan_level": "STANDARD",
+      "cis_benchmark_scan_level": "STANDARD",
+      "endpoint_protection_scan_level": "STANDARD",
+      "vendor": "OCI"
+    },
+    "port_settings": { "scan_level": "STANDARD" },
+    "schedule": { "type": "WEEKLY", "day_of_week": "SUNDAY" }
+  },
+  "targets": [
+    {
+      "display_name": "prod-app-tier",
+      "compartment_id": "ocid1.compartment.oc1..prod",
+      "target_compartment_id": "ocid1.compartment.oc1..prod",
+      "instance_ids": ["ocid1.instance.oc1..a1", "ocid1.instance.oc1..a2"],
+      "recipe": "prod-host-scan"
+    },
+    {
+      "display_name": "prod-data-tier",
+      "compartment_id": "ocid1.compartment.oc1..prod",
+      "target_compartment_id": "ocid1.compartment.oc1..prod",
+      "instance_ids": ["ocid1.instance.oc1..b1"],
+      "recipe": "prod-host-scan"
+    }
+  ],
+  "excluded_instance_ids": [],
+  "coverage_expectations": { "ocid1.compartment.oc1..prod": 3 }
+}
