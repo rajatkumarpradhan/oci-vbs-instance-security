@@ -1,0 +1,24 @@
+{
+  "recipe": {
+    "display_name": "legacy-host-scan",
+    "agent_settings": { "scan_level": "NONE", "vendor": "OCI" },
+    "port_settings": { "scan_level": "NONE" },
+    "schedule": { "type": "WEEKLY", "day_of_week": "" }
+  },
+  "targets": [
+    {
+      "display_name": "everything",
+      "compartment_id": "ocid1.compartment.oc1..prod",
+      "target_compartment_id": "ocid1.compartment.oc1..dev",
+      "instance_ids": []
+    },
+    {
+      "display_name": "everything",
+      "compartment_id": "ocid1.compartment.oc1..prod",
+      "target_compartment_id": "ocid1.compartment.oc1..prod",
+      "instance_ids": ["ocid1.instance.oc1..c1"]
+    }
+  ],
+  "excluded_instance_ids": ["ocid1.instance.oc1..c1"],
+  "coverage_expectations": { "ocid1.compartment.oc1..prod": 4 }
+}
